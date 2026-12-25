@@ -1,0 +1,4 @@
+Flask==2.2.5
+flake8
+pytest
+pytest-cov
