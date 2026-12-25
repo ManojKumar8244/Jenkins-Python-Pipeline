@@ -1,0 +1,60 @@
+name: Python CI - Variable Scope Hierarchy
+
+env:
+  PYTHON_VERSION: '3.9'
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  buildpythoncode-global:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Print Python version (Workflow-level scope)
+        run: python --version
+
+  buildcode-python-job:
+    runs-on: ubuntu-latest
+    env:
+      PYTHON_VERSION_JOB: '3.11'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python ${{ env.PYTHON_VERSION_JOB }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION_JOB }}
+
+      - name: Print Python version (Job-level scope)
+        run: python --version
+
+  build-code-python-step:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        env:
+          PYTHON_VERSION_STEP: '3.12'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Print Python version (Step-level scope)
+        env:
+          PYTHON_VERSION_STEP: '3.12'
+        run: |
+          echo "Step variable: $PYTHON_VERSION_STEP"
+          python --version
